@@ -6,6 +6,10 @@
 ## Signup Modal
 ![image](https://user-images.githubusercontent.com/28935811/192389614-d1aead6a-02fb-4d9b-bfb8-13aa3fa7f778.png)
 
+# Splash
+![image](https://user-images.githubusercontent.com/28935811/192390199-5c9a79f6-24c9-43a0-9c8a-ee5126aee8e8.png)
+
+
 # Dashboard
 ## (Collapsed Sidebar)
 ![image](https://user-images.githubusercontent.com/28935811/192386053-55494819-9001-4c40-9707-2fa3e12a7f6b.png)

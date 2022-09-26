@@ -252,7 +252,7 @@ Returns all the Classes created by the current user.
 
     ```json
     {
-      "class_ids": [...]
+      "classIds": [...]
     }
     ```
 
@@ -491,6 +491,491 @@ Deletes an existing class.
     ```json
     {
       "message": "Class couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Decks
+
+### Get all Decks of the Current User
+
+Returns all the decks created by the current user.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/decks/current
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "deckIds": [...]
+    }
+    ```
+
+### Get all Decks by a Class's id
+
+Returns all the Decks that belong to a class specified by id.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/classes/:classId/decks
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "deckIds": [...]
+    }
+    ```
+
+- Error response: Couldn't find a Class with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Class couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Deck for a Class based on the Class's id
+
+Create and return a new deck for a Class specified by id.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/classes/:classId/decks
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "name": "Demo name"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "classId": 1,
+      "name": "Demo name"
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Name is required"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Class with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Class couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Edit a Deck
+
+Update and return an existing deck.
+
+- Require Authentication: true
+- Require proper authorization: Deck must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/decks/:deckId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "name": "Demo name"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "classId": 1,
+      "name": "Demo name"
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Name is required"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Deck with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Deck couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Deck
+
+Delete an existing deck.
+
+- Require Authentication: true
+- Require proper authorization: Deck must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/decks/:deckId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Deck with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Deck couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+
+
+
+## Cards
+
+### Get all Cards of the Current User
+
+Returns all the Cards created by the current user.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/cards/current
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "cardIds": [...]
+    }
+    ```
+
+### Get all Cards by a Deck's id
+
+Returns all the Cards that belong to a Deck specified by id.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/decks/:deckId/cards
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "cardIds": [...]
+    }
+    ```
+
+- Error response: Couldn't find a Deck with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Deck couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Card for a Deck based on the Deck's id
+
+Create and return a new deck for a Deck specified by id.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/decks/:deckId/cards
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "question": "Demo Question",
+      "answer": "Demo Answer"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "deckId": 1,
+      "question": "Demo Question",
+      "answer": "Demo Answer",
+      "mastery": 0
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "question": "Question is required",
+        "answer": "Answer is required"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Deck with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Deck couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Edit a Card
+
+Update and return an existing card.
+
+- Require Authentication: true
+- Require proper authorization: Card must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/cards/:cardId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "name": "Demo name",
+      "mastery": 5
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "deckId": 1,
+      "question": "Demo Question",
+      "answer": "Demo Answer",
+      "mastery": 5
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400,
+      "errors": {
+        "question": "Question is required",
+        "answer": "Answer is required",
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Card with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Card couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Card
+
+Delete an existing card.
+
+- Require Authentication: true
+- Require proper authorization: Card must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/cards/:cardId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Card with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Card couldn't be found",
       "statusCode": 404
     }
     ```

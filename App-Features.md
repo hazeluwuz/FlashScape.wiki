@@ -34,3 +34,10 @@
 * The flashcard will have styling to match this rating score
 
 
+# Bonus
+
+## Alternate Themes
+* Users can choose between a Light/Dark theme
+
+## Using already created Decks by other Users
+* Users can use already created decks from other users rather than just their own decks.

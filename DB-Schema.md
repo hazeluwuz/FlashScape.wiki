@@ -1,2 +1,2 @@
 # FlashScape DB Schema
-![image](https://user-images.githubusercontent.com/28935811/192394395-74912bb7-e867-48fb-bc8f-4abf2f6eed87.png)
+![image](https://user-images.githubusercontent.com/28935811/192397752-fb97145e-a7c2-4780-96bc-35b04fed46af.png)

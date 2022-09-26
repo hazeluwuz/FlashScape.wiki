@@ -229,3 +229,268 @@ user's information.
       }
     }
     ```
+
+## CLASSES
+
+### Get all Classes of the Current User
+
+Returns all the Classes created by the current user.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/classes/current
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "class_ids": [...]
+    }
+    ```
+
+### Get all Classes
+
+Returns all the classes.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/classes
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Classes": [
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "Demo Class",
+          "description": "Demo Description",
+          "deck_ids": [...]
+        }
+      ]
+    }
+    ```
+
+### Get details of a Class by id
+
+Returns the details of a class specified by its id.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/classes/:classId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+  ```json
+      {
+        "id": 1,
+        "userId": 1,
+        "name": "Demo Class",
+        "description": "Demo Description",
+        "deck_ids": [...]
+      }
+  ```
+
+- Error response: Couldn't find a Class with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Class couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Create a Class
+
+Creates and returns a new class.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/classes
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+        {
+          "userId": 1,
+          "name": "Demo Class",
+          "description": "Demo Description"
+        }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+      {
+          "id": 1,
+          "userId": 1,
+          "name": "Demo Class",
+          "description": "Demo Description"
+      }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Name is required",
+        "description": "Description is required"
+      }
+    }
+    ```
+
+### Update a Class by id
+
+Updates and returns an existing class.
+
+- Require Authentication: true
+- Require proper authorization: Class must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/classes/:classId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+          "userId": 1,
+          "name": "Demo Class",
+          "description": "Demo Description",
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "Demo Class",
+          "description": "Demo Description"
+        }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "Name is required",
+        "description": "Description is required"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Class with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Class couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Class by id
+
+Deletes an existing class.
+
+- Require Authentication: true
+- Require proper authorization: Class must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/classes/:classId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Class with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Class couldn't be found",
+      "statusCode": 404
+    }
+    ```

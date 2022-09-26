@@ -27,7 +27,7 @@
 * (DELETE) Users are able to delete flashcards that they have made.
 
 
-## Mastery/Rating
+## Mastery/Rating (MVP #4)
 
 * Users are able to create a rating of their confidence level for the current flashcard (1-5)
 * Users are able to update this rating by selecting a different confidence level upon answering

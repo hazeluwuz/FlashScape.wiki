@@ -4,7 +4,7 @@
 * Users can Sign up to make an account
 * Our Existing users are able to log in and gain access to their accounts
 
-## Classes
+## Classes (MVP #3) 
 
 * (CREATE) Users are able to create classes to organize their decks into. There would be a button on the Dashboard Panel to "Create Class"
 * (READ) Users are able to view their classes
@@ -12,14 +12,14 @@
 * (DELETE) Users are able to delete the classes they have created.
 
 
-## Decks
+## Decks (MVP #1)
 
 * (CREATE) Users are able to create decks for a class, to group together their cards
 * (READ) Users are able to see the decks of their classes
 * (UPDATE) Users are able to edit the decks they create
 * (DELETE) Users are able to delete the decks they have created
 
-## Cards
+## Cards (MVP #2)
 
 * (CREATE) Users can create flashcards on their decks.
 * (READ) Users can read/study the cards they have added to their decks.

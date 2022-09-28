@@ -8,7 +8,7 @@
   * When I'm on the home page:
     * I would like to be able to click a button to bring up a sign-up modal
     * When I'm in the sign-up modal
-        * I would like to be able to enter my first name, last name, email, username, and preferred password on a clearly laid out form.
+        * I would like to be able to enter my first name, last name, email, and preferred password on a clearly laid out form.
       * I would like the website to log me in upon successful completion of the sign-up form.
       * So that I can seamlessly access the site's functionality
 
